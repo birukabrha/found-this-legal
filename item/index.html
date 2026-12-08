@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Item – Found This</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn[hidden] { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="../privacy/">Privacy Policy</a>
+    <a href="../terms/">Terms of Use</a>
+    <a href="../support/">Support</a>
+  </nav>
+
+  <h1>Found This</h1>
+  <p class="meta" id="status">Opening this item in the Found This app…</p>
+
+  <a id="open-btn" class="btn" href="#" hidden>Open in Found This</a>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = (params.get('id') || '').trim();
+      var statusEl = document.getElementById('status');
+      var btnEl = document.getElementById('open-btn');
+
+      if (!id) {
+        statusEl.textContent = 'No item ID was provided in this link.';
+        return;
+      }
+
+      var appUrl = 'com.biruk.foundthis://item/' + encodeURIComponent(id);
+      btnEl.href = appUrl;
+      btnEl.hidden = false;
+
+      // Try opening the app automatically when viewed on a mobile browser.
+      window.location.href = appUrl;
+    })();
+  </script>
+</main>
+</body>
+</html>
